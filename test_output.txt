@@ -1,0 +1,143 @@
+
+═══════ 1. IMPORT TESTS ═══════
+  ✅ PASS : import config
+  ✅ PASS : import scanner_core
+  ✅ PASS : import interface
+
+═══════ 2. CONFIG VALIDATION ═══════
+  ✅ PASS : config.WELL_KNOWN_PORTS exists
+  ✅ PASS : config.HIGH_PORTS exists
+  ✅ PASS : config.TOP_PORTS exists
+  ✅ PASS : config.SERVICE_MAP exists
+  ✅ PASS : config.SCAN_INTENSITY exists
+  ✅ PASS : config.BANNER_PATTERNS exists
+  ✅ PASS : config.OS_TTL_MAP exists
+  ✅ PASS : config.OS_WINDOW_HINTS exists
+  ✅ PASS : config.RISK_COLORS exists
+  ✅ PASS : config.SEVERITY_ORDER exists
+  ✅ PASS : config.APP_NAME exists
+  ✅ PASS : config.APP_VERSION exists
+  ✅ PASS : config.REPORT_DIR_NAME exists
+  ✅ PASS : WELL_KNOWN_PORTS has 1024 entries
+  ✅ PASS : TOP_PORTS has 1071 entries (well-known + high)
+  ✅ PASS : SCAN_INTENSITY['fast']['ports'] present
+  ✅ PASS : SCAN_INTENSITY['fast']['timeout'] present
+  ✅ PASS : SCAN_INTENSITY['fast']['max_workers'] present
+  ✅ PASS : SCAN_INTENSITY['fast']['banner_timeout'] present
+  ✅ PASS : SCAN_INTENSITY['normal']['ports'] present
+  ✅ PASS : SCAN_INTENSITY['normal']['timeout'] present
+  ✅ PASS : SCAN_INTENSITY['normal']['max_workers'] present
+  ✅ PASS : SCAN_INTENSITY['normal']['banner_timeout'] present
+  ✅ PASS : SCAN_INTENSITY['deep']['ports'] present
+  ✅ PASS : SCAN_INTENSITY['deep']['timeout'] present
+  ✅ PASS : SCAN_INTENSITY['deep']['max_workers'] present
+  ✅ PASS : SCAN_INTENSITY['deep']['banner_timeout'] present
+  ✅ PASS : SEVERITY_ORDER contains all expected values
+  ✅ PASS : RISK_COLORS has 'Critical' color: #FF3B3B
+  ✅ PASS : RISK_COLORS has 'High' color: #FF7043
+  ✅ PASS : RISK_COLORS has 'Medium' color: #FFC107
+  ✅ PASS : RISK_COLORS has 'Low' color: #4CAF50
+  ✅ PASS : RISK_COLORS has 'Info' color: #29B6F6
+  ✅ PASS : RISK_COLORS has 'None' color: #9E9E9E
+
+═══════ 3. CVE DATABASE VALIDATION ═══════
+  ✅ PASS : cve_db.csv exists
+  ✅ PASS : cve_db.csv has 62 CVE entries
+  ✅ PASS : cve_db.csv has all required columns
+  ✅ PASS : All CVE severity values are valid
+
+═══════ 4. SCANNER CORE UNIT TESTS ═══════
+  ✅ PASS : HostDiscovery._expand_cidr('192.168.1.0/24') → 254 hosts
+  ✅ PASS : HostDiscovery._expand_cidr('10.0.0.1') → single host
+  ✅ PASS : HostDiscovery._expand_cidr('10.0.0.0/30') → 2 hosts
+  ✅ PASS : HostDiscovery._checksum → 0x85c8 (valid 16-bit)
+
+  --- ICMP struct.pack format audit ---
+  ✅ PASS : ICMP uses correct struct.pack('!BBHHH') format
+  ✅ PASS : PortScanner() instantiated
+  ✅ PASS : ServiceDetector() instantiated
+  ✅ PASS : ServiceDetector has 12 port probes defined
+  ✅ PASS : TTL 128 → 'Windows (TTL ≤ 128)'
+  ✅ PASS : TTL 64  → 'Linux / macOS / FreeBSD (TTL ≤ 64)'
+  ✅ PASS : TTL 254 → 'Cisco IOS / Solaris / AIX (TTL > 128)'
+  ✅ PASS : VulnMapper loaded 62 CVE entries
+  ✅ PASS : VulnMapper.lookup('OpenSSH', '7.4') → 4 CVE(s)
+      CVE-2023-38408 (Critical) — OpenSSH ssh-agent remote code execution via forwarded agent
+      CVE-2023-25136 (High) — OpenSSH pre-authentication double-free memory corruption
+      CVE-2021-41617 (Medium) — OpenSSH privilege escalation via sshd AuthorizedKeysCommand
+  ✅ PASS : VulnMapper.lookup('SMB', 'Windows') → 6 CVE(s)
+  ✅ PASS : compute_risk_level picks highest: Critical
+  ✅ PASS : compute_risk_level([]) → 'None'
+
+═══════ 5. LOCALHOST PORT SCAN TESTS ═══════
+  Probing localhost for common ports ...
+  ✅ PASS : Localhost open ports detected: [135, 445]
+  ✅ PASS : PortScanner.tcp_connect_scan matches manual probe: [135, 445]
+  ✅ PASS : ServiceDetector on 127.0.0.1:135 → service='MS-RPC', version=''
+  ✅ PASS : ServiceDetector on 127.0.0.1:445 → service='SMB', version=''
+
+═══════ 6. WINDOWS SOCKET API VERIFICATION ═══════
+  ✅ PASS : socket.AF_INET = 2
+  ✅ PASS : socket.SOCK_STREAM = 1
+  ✅ PASS : socket.SOCK_RAW = 3
+  ✅ PASS : socket.IPPROTO_ICMP = 1
+  ✅ PASS : socket.IPPROTO_IP = 0
+  ✅ PASS : socket.IP_TTL = 4
+  ✅ PASS : Raw ICMP socket creation succeeded (running as Admin)
+  ✅ PASS : socket.create_connection to 127.0.0.1:135 succeeded
+  ✅ PASS : struct.pack('bbHHh', ...) → 8 bytes (ICMP header size correct)
+  ✅ PASS : struct.pack('!BBHHH', ...) → 8 bytes (recommended format)
+  ⚠️  WARN : NATIVE vs NETWORK byte order differ: native=0800000001000100 vs network=0800000000010001
+  ✅ PASS : ipaddress.ip_network works — 192.168.1.0/24 has 256 addresses
+
+═══════ 7. PYQT6 / GUI TESTS ═══════
+  ✅ PASS : PyQt6.QtCore imports (QThread, pyqtSignal, etc.)
+  ✅ PASS : PyQt6.QtGui imports (QColor, QFont, etc.)
+  ✅ PASS : PyQt6.QtWidgets imports (QApplication, QMainWindow, etc.)
+  ✅ PASS : ScanWorker.host_discovered signal exists
+  ✅ PASS : ScanWorker.port_open signal exists
+  ✅ PASS : ScanWorker.vuln_found signal exists
+  ✅ PASS : ScanWorker.os_detected signal exists
+  ✅ PASS : ScanWorker.progress_update signal exists
+  ✅ PASS : ScanWorker.log_message signal exists
+  ✅ PASS : ScanWorker.scan_complete signal exists
+  ✅ PASS : ScanWorker.error_occurred signal exists
+
+═══════ 8. REPORT GENERATOR TESTS ═══════
+  ✅ PASS : ReportGenerator instantiated with mock data
+  ✅ PASS : JSON report exported (836 bytes)
+  ✅ PASS : JSON report has 'meta' and 'results' keys
+  ✅ PASS : PDF report exported (2214 bytes)
+
+═══════ 9. INTERFACE CLASS VALIDATION ═══════
+  ✅ PASS : interface.InputPanel class exists
+  ✅ PASS : interface.ResultsTree class exists
+  ✅ PASS : interface.LogPanel class exists
+  ✅ PASS : interface.MainWindow class exists
+  ✅ PASS : interface.ReportGenerator class exists
+  ✅ PASS : interface.COL_IP = 0
+  ✅ PASS : interface.COL_STATUS = 1
+  ✅ PASS : interface.COL_PORTS = 2
+  ✅ PASS : interface.COL_SERVICE = 3
+  ✅ PASS : interface.COL_OS = 4
+  ✅ PASS : interface.COL_RISK = 5
+  ✅ PASS : interface.CCOL_PORT = 0
+  ✅ PASS : interface.CCOL_SERVICE = 1
+  ✅ PASS : interface.CCOL_VERSION = 2
+  ✅ PASS : interface.CCOL_CVES = 3
+  ✅ PASS : interface.CCOL_RISK = 4
+
+═══════ 10. SCAPY AVAILABILITY CHECK ═══════
+  ✅ PASS : scapy version 2.7.0 available
+  ✅ PASS : scapy.layers.l2 (ARP, Ether) imported
+  ✅ PASS : scapy.layers.inet (IP, ICMP) imported
+  ✅ PASS : scapy.sendrecv (srp, sr1) imported
+
+═══════ 11. FPDF2 AVAILABILITY CHECK ═══════
+  ✅ PASS : fpdf2 version 2.8.7 available
+
+════════════════════════════════════════════════════════
+  RESULTS:  ✅ 108 passed  |  ❌ 0 failed  |  ⚠️  1 warnings
+════════════════════════════════════════════════════════
+
+  🎉 ALL TESTS PASSED — Project is functional!

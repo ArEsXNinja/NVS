@@ -1,0 +1,77 @@
+{
+  "meta": {
+    "tool": "NVS - Network Vulnerability Scanner",
+    "version": "1.0.0",
+    "target": "8.8.8",
+    "timestamp": "2026-05-16T10:45:58.528863"
+  },
+  "results": {
+    "127.0.0.1": {
+      "status": "up",
+      "os_guess": "Windows (TTL \u2264 128) (TTL=128)",
+      "ports": {
+        "135": {
+          "service": "MS-RPC",
+          "version": "",
+          "cves": [],
+          "risk": "None"
+        },
+        "445": {
+          "service": "SMB",
+          "version": "",
+          "cves": [
+            {
+              "cve_id": "CVE-2022-24521",
+              "severity": "High",
+              "cvss_score": "7.8",
+              "description": "Windows CLFS driver privilege escalation"
+            },
+            {
+              "cve_id": "CVE-2020-0796",
+              "severity": "Critical",
+              "cvss_score": "10.0",
+              "description": "SMBGhost: pre-auth RCE in SMBv3 compression"
+            },
+            {
+              "cve_id": "CVE-2017-0144",
+              "severity": "Critical",
+              "cvss_score": "9.3",
+              "description": "EternalBlue: MS17-010 SMBv1 RCE (WannaCry vector)"
+            },
+            {
+              "cve_id": "CVE-2017-0145",
+              "severity": "Critical",
+              "cvss_score": "9.3",
+              "description": "EternalRomance: SMBv1 type confusion RCE"
+            },
+            {
+              "cve_id": "CVE-2008-4250",
+              "severity": "Critical",
+              "cvss_score": "10.0",
+              "description": "MS08-067: Server Service RCE (Conficker vector)"
+            },
+            {
+              "cve_id": "CVE-2020-1472",
+              "severity": "Critical",
+              "cvss_score": "10.0",
+              "description": "Zerologon: Netlogon privilege escalation to domain admin"
+            }
+          ],
+          "risk": "Critical"
+        },
+        "902": {
+          "service": "Unknown",
+          "version": "",
+          "cves": [],
+          "risk": "None"
+        },
+        "912": {
+          "service": "Unknown",
+          "version": "220 VMware Authentication Daemon Version 1.0, ServerDaemonProtocol:SOAP, MKSDisp",
+          "cves": [],
+          "risk": "None"
+        }
+      }
+    }
+  }
+}

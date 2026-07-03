@@ -1,0 +1,71 @@
+{
+  "meta": {
+    "tool": "NVS - Network Vulnerability Scanner",
+    "version": "1.0.0",
+    "target": "192.168.56.1",
+    "timestamp": "2026-03-20T14:59:51.495831"
+  },
+  "results": {
+    "192.168.56.1": {
+      "status": "up",
+      "os_guess": "Windows (TTL \u2264 128) (TTL=128)",
+      "ports": {
+        "135": {
+          "service": "MS-RPC",
+          "version": "",
+          "cves": [],
+          "risk": "None"
+        },
+        "139": {
+          "service": "NetBIOS-SSN",
+          "version": "\ufffd\u0000\u0000\u0001\ufffd",
+          "cves": [],
+          "risk": "None"
+        },
+        "445": {
+          "service": "SMB",
+          "version": "",
+          "cves": [
+            {
+              "cve_id": "CVE-2022-24521",
+              "severity": "High",
+              "cvss_score": "7.8",
+              "description": "Windows CLFS driver privilege escalation"
+            },
+            {
+              "cve_id": "CVE-2020-0796",
+              "severity": "Critical",
+              "cvss_score": "10.0",
+              "description": "SMBGhost: pre-auth RCE in SMBv3 compression"
+            },
+            {
+              "cve_id": "CVE-2017-0144",
+              "severity": "Critical",
+              "cvss_score": "9.3",
+              "description": "EternalBlue: MS17-010 SMBv1 RCE (WannaCry vector)"
+            },
+            {
+              "cve_id": "CVE-2017-0145",
+              "severity": "Critical",
+              "cvss_score": "9.3",
+              "description": "EternalRomance: SMBv1 type confusion RCE"
+            },
+            {
+              "cve_id": "CVE-2008-4250",
+              "severity": "Critical",
+              "cvss_score": "10.0",
+              "description": "MS08-067: Server Service RCE (Conficker vector)"
+            },
+            {
+              "cve_id": "CVE-2020-1472",
+              "severity": "Critical",
+              "cvss_score": "10.0",
+              "description": "Zerologon: Netlogon privilege escalation to domain admin"
+            }
+          ],
+          "risk": "Critical"
+        }
+      }
+    }
+  }
+}
